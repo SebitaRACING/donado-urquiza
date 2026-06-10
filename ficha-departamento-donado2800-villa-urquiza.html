@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Departamento en Venta – Donado 2800, Villa Urquiza</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f5f7;
+      color: #222;
+      min-height: 100vh;
+    }
+    .ficha {
+      max-width: 900px;
+      margin: 36px auto 60px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+      overflow: hidden;
+    }
+    /* ── HEADER ── */
+    .ficha-header {
+      background: linear-gradient(135deg, #1a2d5a 0%, #2e4a8c 100%);
+      padding: 28px 36px 20px;
+      color: #fff;
+    }
+    .badge-venta {
+      display: inline-block;
+      background: #e8392d;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+    .ficha-header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .ficha-header .direccion {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      letter-spacing: 0.3px;
+    }
+    /* ── GALLERY ── */
+    .gallery {
+      position: relative;
+      background: #000;
+      overflow: hidden;
+      height: 420px;
+    }
+    .gallery-slides {
+      display: flex;
+      height: 100%;
+      transition: transform 0.45s ease;
+    }
+    .gallery-slides img {
+      flex-shrink: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.45);
+      border: none;
+      color: #fff;
+      font-size: 1.6rem;
+      padding: 10px 18px;
+      cursor: pointer;
+      border-radius: 6px;
+      z-index: 10;
+      transition: background 0.2s;
+      user-select: none;
+    }
+    .gallery-btn:hover { background: rgba(0,0,0,0.70); }
+    .gallery-btn.prev { left: 14px; }
+    .gallery-btn.next { right: 14px; }
+    .gallery-counter {
+      position: absolute;
+      bottom: 14px;
+      right: 18px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    /* ── PRECIO ── */
+    .precio-bar {
+      background: #f8f9fb;
+      border-bottom: 1px solid #e8eaf0;
+      padding: 18px 36px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .precio-principal {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #1a2d5a;
+    }
+    .precio-expensas {
+      font-size: 0.88rem;
+      color: #555;
+      background: #eef1f8;
+      border-radius: 6px;
+      padding: 6px 14px;
+    }
+    .precio-expensas span { font-weight: 700; color: #1a2d5a; }
+    /* ── HIGHLIGHTS ── */
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border-bottom: 1px solid #e8eaf0;
+    }
+    .highlight-item {
+      flex: 1 1 130px;
+      text-align: center;
+      padding: 20px 12px 16px;
+      border-right: 1px solid #e8eaf0;
+    }
+    .highlight-item:last-child { border-right: none; }
+    .highlight-item .hi-icon {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .highlight-item .hi-value {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #1a2d5a;
+      display: block;
+    }
+    .highlight-item .hi-label {
+      font-size: 0.75rem;
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 2px;
+      display: block;
+    }
+    /* ── BODY ── */
+    .ficha-body { padding: 32px 36px 36px; }
+    /* ── DESCRIPCIÓN ── */
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #1a2d5a;
+      border-left: 4px solid #e8392d;
+      padding-left: 12px;
+      margin-bottom: 16px;
+      margin-top: 28px;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .descripcion-text {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #333;
+    }
+    /* ── DETALLES GRID ── */
+    .detalles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .detalle-item {
+      background: #f4f5f7;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .detalle-item .di-icon { font-size: 1.1rem; }
+    .detalle-item .di-text { font-size: 0.88rem; color: #333; }
+    .detalle-item .di-text strong { display: block; font-size: 0.78rem; color: #999; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 1px; }
+    /* ── CARACTERISTICAS ── */
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .tag {
+      background: #eef1f8;
+      color: #1a2d5a;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 5px 14px;
+    }
+    /* ── THUMBNAILS ── */
+    .thumbs-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-top: 4px;
+      scrollbar-width: thin;
+    }
+    .thumbs-row img {
+      height: 70px;
+      width: 110px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+      transition: border-color 0.2s, opacity 0.2s;
+      opacity: 0.75;
+    }
+    .thumbs-row img.active, .thumbs-row img:hover { border-color: #e8392d; opacity: 1; }
+    /* ── UBICACION ── */
+    .ubicacion-box {
+      background: #f0f2f8;
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .ubicacion-box .ub-icon { font-size: 1.4rem; }
+    /* ── FOOTER BADGE ── */
+    .ficha-footer {
+      background: #1a2d5a;
+      color: #aab4cc;
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 14px;
+      letter-spacing: 0.3px;
+    }
+    @media (max-width: 600px) {
+      .ficha-header { padding: 20px 18px 16px; }
+      .ficha-header h1 { font-size: 1.15rem; }
+      .precio-bar { padding: 14px 18px; }
+      .ficha-body { padding: 20px 18px 28px; }
+      .gallery { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+<div class="ficha">
+
+  <!-- HEADER -->
+  <div class="ficha-header">
+    <div class="badge-venta">Venta</div>
+    <h1>Departamento 3 ambientes con jardín propio – Villa Urquiza</h1>
+    <div class="direccion">📍 Donado 2800 (entre Nahuel Huapi y T. Le Breton), Villa Urquiza, Capital Federal</div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <div class="gallery-slides" id="slides">
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/358d25f7-62fc-4ed2-9af3-384406216596.jpg" alt="Foto 1" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/dcc5397b-be8e-4534-b575-a4289a395537.jpg" alt="Foto 2" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/4ed5ca88-0960-4b06-9926-f43f5e2d68e6.jpg" alt="Foto 3" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/204940de-d827-4c8d-af4d-fdbe72a8e095.jpg" alt="Foto 4" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/3f6c4e43-0f1d-4fcc-9760-84f8867f87fb.jpg" alt="Foto 5" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/479a466e-1e06-4721-901a-2110375a3c29.jpg" alt="Foto 6" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/96631305-ecbb-4af6-a5e0-8227d89997b3.jpg" alt="Foto 7" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/1f892b87-1212-4e65-a53d-e859d9e7a2e5.jpg" alt="Foto 8" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/87348550-9fb0-46c9-9958-5e4c33e7acf2.jpg" alt="Foto 9" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/fa8760a7-452a-458f-8a12-4baf65e7c37b.jpg" alt="Foto 10" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/771a4563-c053-4ba3-9395-151e4f21aca2.jpg" alt="Foto 11" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/1b29aff3-4313-4972-93e8-0630bfc81cc9.jpg" alt="Foto 12" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/396aa695-554d-4b44-967d-8b0223020090.jpg" alt="Foto 13" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/5965c1bb-88e6-481c-937c-16c0abccafa2.jpg" alt="Foto 14" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/4b6a0359-cc42-47a6-9734-8f6fee20a982.jpg" alt="Foto 15" />
+    </div>
+    <button class="gallery-btn prev" onclick="changeSlide(-1)">&#8249;</button>
+    <button class="gallery-btn next" onclick="changeSlide(1)">&#8250;</button>
+    <div class="gallery-counter"><span id="gc-cur">1</span> / <span id="gc-tot">15</span></div>
+  </div>
+
+  <!-- MINIATURAS -->
+  <div style="padding: 10px 20px 0; background:#f8f9fb; border-bottom: 1px solid #e8eaf0;">
+    <div class="thumbs-row" id="thumbsRow">
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/358d25f7-62fc-4ed2-9af3-384406216596.jpg" alt="T1" class="active" onclick="goToSlide(0)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/dcc5397b-be8e-4534-b575-a4289a395537.jpg" alt="T2" onclick="goToSlide(1)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/4ed5ca88-0960-4b06-9926-f43f5e2d68e6.jpg" alt="T3" onclick="goToSlide(2)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/204940de-d827-4c8d-af4d-fdbe72a8e095.jpg" alt="T4" onclick="goToSlide(3)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/3f6c4e43-0f1d-4fcc-9760-84f8867f87fb.jpg" alt="T5" onclick="goToSlide(4)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/479a466e-1e06-4721-901a-2110375a3c29.jpg" alt="T6" onclick="goToSlide(5)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/96631305-ecbb-4af6-a5e0-8227d89997b3.jpg" alt="T7" onclick="goToSlide(6)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/1f892b87-1212-4e65-a53d-e859d9e7a2e5.jpg" alt="T8" onclick="goToSlide(7)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/87348550-9fb0-46c9-9958-5e4c33e7acf2.jpg" alt="T9" onclick="goToSlide(8)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/fa8760a7-452a-458f-8a12-4baf65e7c37b.jpg" alt="T10" onclick="goToSlide(9)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/771a4563-c053-4ba3-9395-151e4f21aca2.jpg" alt="T11" onclick="goToSlide(10)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/1b29aff3-4313-4972-93e8-0630bfc81cc9.jpg" alt="T12" onclick="goToSlide(11)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/396aa695-554d-4b44-967d-8b0223020090.jpg" alt="T13" onclick="goToSlide(12)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/5965c1bb-88e6-481c-937c-16c0abccafa2.jpg" alt="T14" onclick="goToSlide(13)" />
+      <img src="https://d1acdg20u0pmxj.cloudfront.net/listings/7b640f72-4956-4e15-99ac-b036ee1e137f/860x440/4b6a0359-cc42-47a6-9734-8f6fee20a982.jpg" alt="T15" onclick="goToSlide(14)" />
+    </div>
+  </div>
+
+  <!-- PRECIO -->
+  <div class="precio-bar">
+    <div class="precio-principal">USD 250.000</div>
+    <div class="precio-expensas">Expensas: <span>$243.840</span>/mes</div>
+    <div class="precio-expensas">ABL: <span>$36.347</span>/bimestre</div>
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <div class="highlights">
+    <div class="highlight-item">
+      <span class="hi-icon">📐</span>
+      <span class="hi-value">164 m²</span>
+      <span class="hi-label">Sup. Total</span>
+    </div>
+    <div class="highlight-item">
+      <span class="hi-icon">🏠</span>
+      <span class="hi-value">72 m²</span>
+      <span class="hi-label">Sup. Cubierta</span>
+    </div>
+    <div class="highlight-item">
+      <span class="hi-icon">🛋️</span>
+      <span class="hi-value">3</span>
+      <span class="hi-label">Ambientes</span>
+    </div>
+    <div class="highlight-item">
+      <span class="hi-icon">🛏️</span>
+      <span class="hi-value">2</span>
+      <span class="hi-label">Dormitorios</span>
+    </div>
+    <div class="highlight-item">
+      <span class="hi-icon">🚿</span>
+      <span class="hi-value">2</span>
+      <span class="hi-label">Baños</span>
+    </div>
+    <div class="highlight-item">
+      <span class="hi-icon">🅿️</span>
+      <span class="hi-value">—</span>
+      <span class="hi-label">Cocheras</span>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="ficha-body">
+
+    <!-- DESCRIPCION -->
+    <div class="section-title">Descripción</div>
+    <p class="descripcion-text">
+      Departamento de 3 ambientes con hermoso jardín propio, ubicado en planta baja al contrafrente, a pulmón de manzana, en un edificio de 3 pisos con ascensor. El acceso a la unidad se realiza por pasillo.<br><br>
+      La cocina cuenta con muebles sobre y bajo mesada, conexión para lavarropas, cocina a gas y horno eléctrico. El living, semi integrado, dispone de ventanales con cortinas eléctricas y salida directa al jardín, que incluye parrilla y un cómodo espacio semi techado para quincho.<br><br>
+      La unidad cuenta con 2 dormitorios: uno en suite con vestidor y baño completo compartimentado, y un baño adicional con ducha. La calefacción es por radiadores y el agua caliente por termotanque.<br><br>
+      Edificio tranquilo con personal de limpieza. Apto crédito hipotecario y apto uso profesional.
+    </p>
+
+    <!-- DETALLES -->
+    <div class="section-title">Detalles de la propiedad</div>
+    <div class="detalles-grid">
+      <div class="detalle-item"><span class="di-icon">📐</span><div class="di-text"><strong>Superficie total</strong>164 m²</div></div>
+      <div class="detalle-item"><span class="di-icon">🏠</span><div class="di-text"><strong>Superficie cubierta</strong>72 m²</div></div>
+      <div class="detalle-item"><span class="di-icon">🛋️</span><div class="di-text"><strong>Ambientes</strong>3</div></div>
+      <div class="detalle-item"><span class="di-icon">🛏️</span><div class="di-text"><strong>Dormitorios</strong>2</div></div>
+      <div class="detalle-item"><span class="di-icon">🚿</span><div class="di-text"><strong>Baños</strong>2</div></div>
+      <div class="detalle-item"><span class="di-icon">🏢</span><div class="di-text"><strong>Pisos del edificio</strong>3</div></div>
+      <div class="detalle-item"><span class="di-icon">📅</span><div class="di-text"><strong>Antigüedad</strong>14 años</div></div>
+      <div class="detalle-item"><span class="di-icon">💰</span><div class="di-text"><strong>Precio</strong>USD 250.000</div></div>
+      <div class="detalle-item"><span class="di-icon">📋</span><div class="di-text"><strong>Expensas</strong>$243.840/mes</div></div>
+      <div class="detalle-item"><span class="di-icon">✅</span><div class="di-text"><strong>Apto crédito</strong>Sí</div></div>
+      <div class="detalle-item"><span class="di-icon">💼</span><div class="di-text"><strong>Apto profesional</strong>Sí</div></div>
+      <div class="detalle-item"><span class="di-icon">🧭</span><div class="di-text"><strong>Disposición</strong>Contrafrente</div></div>
+    </div>
+
+    <!-- SERVICIOS Y AMENITIES -->
+    <div class="section-title">Servicios &amp; Amenities</div>
+    <div class="tags-row">
+      <span class="tag">⚡ Electricidad</span>
+      <span class="tag">💧 Agua</span>
+      <span class="tag">🪣 Desagüe cloacal</span>
+      <span class="tag">❄️ Aire acondicionado</span>
+      <span class="tag">🛗 Ascensor</span>
+      <span class="tag">🌿 Jardín</span>
+      <span class="tag">🏡 Patio</span>
+      <span class="tag">🍖 Parrilla / Quincho</span>
+      <span class="tag">🪟 Balcón</span>
+      <span class="tag">🍳 Cocina/Comedor</span>
+    </div>
+
+    <!-- UBICACION -->
+    <div class="section-title">Ubicación</div>
+    <div class="ubicacion-box">
+      <span class="ub-icon">📍</span>
+      <div>
+        <strong>Donado 2800</strong><br>
+        entre Nahuel Huapi y T. Le Breton<br>
+        Villa Urquiza, Ciudad Autónoma de Buenos Aires
+      </div>
+    </div>
+
+  </div><!-- /ficha-body -->
+
+  <div class="ficha-footer">Ficha de propiedad generada el 10/06/2026 · Datos sujetos a verificación</div>
+
+</div><!-- /ficha -->
+
+<script>
+  let cur = 0;
+  const total = 15;
+  function updateGallery() {
+    document.getElementById('slides').style.transform = 'translateX(-' + (cur * 100) + '%)';
+    document.getElementById('gc-cur').textContent = cur + 1;
+    const thumbs = document.querySelectorAll('.thumbs-row img');
+    thumbs.forEach((t, i) => t.classList.toggle('active', i === cur));
+  }
+  function changeSlide(dir) {
+    cur = (cur + dir + total) % total;
+    updateGallery();
+  }
+  function goToSlide(idx) {
+    cur = idx;
+    updateGallery();
+  }
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+    if (e.key === 'ArrowRight') changeSlide(1);
+  });
+</script>
+</body>
+</html>
